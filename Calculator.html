@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        table{
+            background-color: aqua;
+            margin: auto;
+        }
+        td{
+            border: 1px solid black;
+            border-radius: 50px;
+        }
+        button{
+            font-size: large;
+            text-align: center;
+            width: 40px;
+            border-radius: 50px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>CALCULATOR</h1>
+    <table border="1px" cellpadding="5px">
+        <tr>
+            <td colspan="4"><input id="box" type="text" placeholder="value" style="height: 20px; border: 2px solid black;"></td>
+        </tr>
+        <tr>
+            <td><button type="button" onclick="clearbox()">C</button></td>
+            <td><button type="button" onclick="leftclear()">&larr;</button></td>
+            <td><button type="button" onclick="display('%')">%</button></td>
+            <td><button  type="button" onclick="display('/')">/</button></td>
+            
+        </tr>
+        <tr>
+            <td><button type="button" onclick="display('7')">7</button></td>
+            <td><button type="button" onclick="display('8')">8</button></td>
+            <td><button type="button" onclick="display('9')">9</button></td>
+            <td><button type="button" onclick="display('*')">*</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" onclick="display('4')">4</button></td>
+            <td><button type="button" onclick="display('5')">5</button></td>
+            <td><button type="button" onclick="display('6')">6</button></td>
+            <td><button type="button" onclick="display('-')">-</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" onclick="display('1')">1</button></td>
+            <td><button type="button" onclick="display('2')">2</button></td>
+            <td><button type="button" onclick="display('3')">3</button></td>
+            <td><button type="button" onclick="display('+')">+</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" onclick="display('00')">00</button></td>
+            <td><button type="button" onclick="display('0')">0</button></td>
+            <td><button type="button" onclick="display('.')">.</button></td>
+            <td><button type="button" onclick="calculate()">=</button></td>
+        </tr>
+        <script>
+            var box=document.getElementById('box')
+            function display( value) {
+                box.value+=value;
+            }
+            function clearbox() {
+                box.value="";
+            }
+            function calculate() {
+                box.value=eval(box.value)
+            }
+            function leftclear() {
+                box.value=box.value.slice(0,-1);
+            }
+        </script>
+    </table>
+</body>
+</html>
